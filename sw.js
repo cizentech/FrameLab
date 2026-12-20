@@ -1,9 +1,9 @@
 const CACHE_PREFIX = 'framelab-shell-';
-const CACHE_NAME = CACHE_PREFIX + 'v3';
+const CACHE_NAME = CACHE_PREFIX + 'v4';
 const shell = new URL('./index.html', self.registration.scope).href;
 const assets = [
-  shell, './styles.css', './app.js?v=3', './visuals.js?v=3', './manifest.webmanifest',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
+  shell, './styles.css?v=4', './app.js?v=4', './visuals.js?v=4', './manifest.webmanifest',
+  './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/cizen-logo.png',
 ].map(path => new URL(path, self.registration.scope).href);
 
 self.addEventListener('install', event => {

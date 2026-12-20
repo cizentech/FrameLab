@@ -54,6 +54,8 @@ button.primary, button[aria-pressed="true"] {
   font-size: clamp(1.25rem, 4vw, 1.65rem);
   letter-spacing: -0.04em;
 }
+.topbar-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.topbar-actions button { white-space: nowrap; }
 .brand-mark {
   display: grid;
   grid-template-columns: repeat(3, 5px);
@@ -145,6 +147,25 @@ dialog::backdrop { background: #000b; }
 dialog p { color: var(--muted); line-height: 1.55; }
 dialog strong { color: #fff; }
 dialog form { display: flex; justify-content: flex-end; }
+#about-dialog {
+  padding: clamp(16px, 5vw, 26px);
+  background: #121a23;
+  border-radius: 18px;
+  text-align: center;
+}
+.about-logo {
+  display: block;
+  width: min(100%, 320px);
+  height: auto;
+  margin: 0 auto 18px;
+  padding: 12px 16px;
+  background: #fff;
+  border-radius: 12px;
+}
+#about-dialog h2 { font-size: 1.2rem; }
+#about-dialog p { margin: 10px 0 20px; font-size: 0.9rem; }
+#about-dialog form { justify-content: center; }
+#about-dialog button { min-width: 96px; }
 @media (orientation: portrait) and (max-width: 560px) {
   .time-display, .clock-display { flex-direction: column; gap: 16px; }
   .time-part span, .clock-display span { font-size: clamp(2.6rem, min(20vw, 9dvh), 6.5rem); }

@@ -11,15 +11,18 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="./styles.css">
-  <script defer src="./visuals.js?v=3"></script>
-  <script defer src="./app.js?v=3"></script>
+  <link rel="stylesheet" href="./styles.css?v=4">
+  <script defer src="./visuals.js?v=4"></script>
+  <script defer src="./app.js?v=4"></script>
 </head>
 <body>
   <main class="app">
     <header class="topbar">
       <h1><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>FrameLab</h1>
-      <button id="install-help" class="quiet" type="button">설치 안내</button>
+      <div class="topbar-actions">
+        <button id="install-help" class="quiet" type="button">설치 안내</button>
+        <button id="about-app" class="quiet" type="button">앱 정보</button>
+      </div>
     </header>
     <nav id="pages" class="pages" aria-label="화면 선택">
       <button data-page="stopwatch" aria-pressed="true">스톱워치</button>
@@ -81,6 +84,12 @@
     <p>안드로이드와 PC에서는 브라우저 메뉴의 앱 설치 항목을 사용하세요.</p>
     <p id="offline-status" role="status">오프라인 실행 준비 중</p>
     <form method="dialog"><button class="primary">닫기</button></form>
+  </dialog>
+  <dialog id="about-dialog" aria-labelledby="about-title">
+    <img class="about-logo" src="./icons/cizen-logo.png" width="273" height="101" alt="CIZEN TECH">
+    <h2 id="about-title">FrameLab</h2>
+    <p>Copyright(C) 2026 CIZEN TECH All rights reserved.</p>
+    <form method="dialog"><button autofocus>닫기</button></form>
   </dialog>
 </body>
 </html>

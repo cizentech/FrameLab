@@ -20,4 +20,4 @@ FrameLab은 촬영 및 디스플레이 테스트용 웹앱입니다. 스톱워�
 
 저장소의 `index.html`을 Chrome에서 직접 열어 각 화면을 사용할 수 있습니다. 홈 화면 설치와 웹앱 오프라인 캐시는 HTTPS 배포 주소에서 사용할 수 있습니다. 오프라인 캐시를 로컬에서 시험하려면 저장소 루트에서 `python -m http.server 8080`을 실행하고 `http://localhost:8080`을 엽니다.
 
-GitHub Pages의 **Settings → Pages**에서 **Deploy from a branch**를 선택하고 **main / (root)**를 지정합니다. 앱 파일을 변경할 때는 `sw.js`의 캐시 버전과 두 스크립트 URL의 버전을 `index.html` 및 `sw.js`에서 함께 올립니다. 업데이트는 이전 버전을 실행 중인 창을 모두 닫은 뒤 적용됩니다.
+GitHub Pages의 **Settings → Pages**에서 **Deploy from a branch**를 선택하고 **main / (root)**를 지정합니다. 앱 파일을 변경할 때는 `sw.js`의 캐시 버전과 스타일·스크립트 URL의 버전을 `index.html` 및 `sw.js`에서 함께 올립니다. 업데이트는 이전 버전을 실행 중인 창을 모두 닫은 뒤 적용됩니다.

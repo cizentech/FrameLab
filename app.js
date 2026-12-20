@@ -255,6 +255,7 @@ document.addEventListener('visibilitychange', () => {
 new ResizeObserver(() => render()).observe(byId('stage'));
 
 byId('install-help').addEventListener('click', () => installDialog.showModal());
+byId('about-app').addEventListener('click', () => byId('about-dialog').showModal());
 const offlineStatus = byId('offline-status');
 if (location.protocol === 'file:') {
   offlineStatus.textContent = '로컬 파일로 실행 중입니다. 홈 화면 설치는 GitHub Pages에서 할 수 있습니다.';
