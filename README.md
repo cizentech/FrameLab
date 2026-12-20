@@ -4,7 +4,7 @@ FrameLab은 촬영 및 디스플레이 테스트용 웹앱입니다. 스톱워�
 
 ## 아이폰에서 사용하기
 
-1. Safari에서 [FrameLab](https://czt-mason.github.io/FrameLab/)을 엽니다.
+1. Safari에서 [FrameLab](https://cizentech.github.io/FrameLab/)을 엽니다.
 2. 공유 메뉴에서 **홈 화면에 추가**를 누릅니다. **웹 앱으로 열기** 옵션이 표시되면 켜고 추가합니다.
 3. 온라인에서 홈 화면 아이콘으로 앱을 한 번 실행합니다. **설치 안내**에 오프라인 실행이 가능하다고 표시되면 인터넷 없이도 열 수 있습니다.
 
