@@ -1,4 +1,6 @@
-import { drawFrameCode, drawVisual, sizeCanvas } from './visuals.js';
+'use strict';
+
+const { drawFrameCode, drawVisual, sizeCanvas } = window.FrameLabVisuals;
 
 const byId = id => document.getElementById(id);
 const titles = {
@@ -255,7 +257,9 @@ new ResizeObserver(() => render()).observe(byId('stage'));
 
 byId('install-help').addEventListener('click', () => installDialog.showModal());
 const offlineStatus = byId('offline-status');
-if ('serviceWorker' in navigator && window.isSecureContext) {
+if (location.protocol === 'file:') {
+  offlineStatus.textContent = '로컬 파일로 실행 중입니다. 홈 화면 설치는 GitHub Pages에서 할 수 있습니다.';
+} else if ('serviceWorker' in navigator && window.isSecureContext) {
   navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
     .then(() => navigator.serviceWorker.ready)
     .then(() => { offlineStatus.textContent = '오프라인에서 실행할 수 있습니다.'; })

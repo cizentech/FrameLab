@@ -1,8 +1,8 @@
 const CACHE_PREFIX = 'framelab-shell-';
-const CACHE_NAME = CACHE_PREFIX + 'v1';
+const CACHE_NAME = CACHE_PREFIX + 'v2';
 const shell = new URL('./index.html', self.registration.scope).href;
 const assets = [
-  shell, './styles.css', './app.js', './visuals.js', './manifest.webmanifest',
+  shell, './styles.css', './app.js?v=2', './visuals.js?v=2', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',
 ].map(path => new URL(path, self.registration.scope).href);
 
