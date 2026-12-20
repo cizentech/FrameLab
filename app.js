@@ -133,8 +133,7 @@ function refreshControls() {
   byId('bounce-counter').hidden = page !== 'bounce';
   canvas.hidden = !isTestPattern && page !== 'bounce';
   const visualLabel = page === 'patterns' ? patternTitles[pattern] : titles[page];
-  stageToggle.hidden = !isTestPattern && !(page === 'bounce' && running);
-  stageToggle.setAttribute('aria-label', visualLabel + ' · ' + (presentation ? '메뉴 표시' : '메뉴 숨기기'));
+  stageToggle.setAttribute('aria-label', visualLabel + ' · ' + (presentation ? '전체 화면 닫기' : '전체 화면 열기'));
 }
 
 function formatTime(value) {
