@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101317">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FrameLab">
+  <title>FrameLab</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>FrameLab</h1>
+      <button id="install-help" class="quiet" type="button">설치 안내</button>
+    </header>
+    <nav id="pages" class="pages" aria-label="화면 선택">
+      <button data-page="stopwatch" aria-pressed="true">스톱워치</button>
+      <button data-page="frame" aria-pressed="false">프레임</button>
+      <button data-page="patterns" aria-pressed="false">패턴</button>
+      <button data-page="clock" aria-pressed="false">시각</button>
+      <button data-page="bounce" aria-pressed="false">바운스</button>
+      <button data-page="macbeth" aria-pressed="false">맥베스</button>
+    </nav>
+    <section class="workspace" aria-labelledby="page-title">
+      <header class="workspace-header">
+        <h2 id="page-title">스톱워치</h2>
+        <span id="status" class="status" role="status">대기</span>
+      </header>
+      <div class="stage" id="stage">
+        <div id="time-display" class="time-display" aria-label="경과 시간">
+          <div class="time-part"><span id="minutes">00</span><small>분</small></div>
+          <div class="time-part"><span id="seconds">00</span><small>초</small></div>
+          <div class="time-part milliseconds"><span id="millis">000</span><small>밀리초</small></div>
+        </div>
+        <div id="clock-display" class="clock-display" aria-label="현재 시각" hidden>
+          <span id="hours">00</span><span id="clock-minutes">00</span><span id="clock-seconds">00</span>
+        </div>
+        <div id="frame-display" class="frame-display" hidden>
+          <span class="frame-label">화면 번호</span>
+          <strong id="frame-number">00000</strong>
+          <span id="frame-time">00:00.000</span>
+          <canvas id="frame-code" role="img" aria-label="화면 번호를 나타내는 그레이 코드"></canvas>
+        </div>
+        <canvas id="test-visual" hidden></canvas>
+        <div id="bounce-counter" class="bounce-counter" aria-label="남은 시간" hidden>10.000</div>
+        <button id="stage-toggle" class="stage-toggle" aria-label="메뉴 표시" hidden></button>
+      </div>
+      <footer class="controls">
+        <div id="pattern-options" class="options" hidden>
+          <button data-pattern="bars" aria-pressed="true">컬러바</button>
+          <button data-pattern="grayscale" aria-pressed="false">회색 단계</button>
+          <button data-pattern="grid" aria-pressed="false">격자</button>
+        </div>
+        <div id="bounce-options" class="options" hidden>
+          <button data-duration="5000" aria-pressed="false">5초</button>
+          <button data-duration="10000" aria-pressed="true">10초</button>
+          <button data-duration="30000" aria-pressed="false">30초</button>
+          <button id="repeat" aria-pressed="false">무한 반복</button>
+        </div>
+        <div id="timer-actions" class="actions">
+          <button id="toggle-timer" class="primary">시작</button>
+          <button id="reset-timer" disabled>초기화</button>
+        </div>
+        <div id="visual-actions" class="actions" hidden>
+          <button id="focus" class="primary">화면만 보기</button>
+        </div>
+      </footer>
+    </section>
+  </main>
+  <dialog id="install-dialog" aria-labelledby="install-title">
+    <h2 id="install-title">FrameLab 설치</h2>
+    <p>아이폰에서는 Safari의 공유 메뉴에서 <strong>홈 화면에 추가</strong>를 선택하세요. <strong>웹 앱으로 열기</strong>가 표시되면 켜고 추가하세요.</p>
+    <p>안드로이드와 PC에서는 브라우저 메뉴의 앱 설치 항목을 사용하세요.</p>
+    <p id="offline-status" role="status">오프라인 실행 준비 중</p>
+    <form method="dialog"><button class="primary">닫기</button></form>
+  </dialog>
+</body>
+</html>
